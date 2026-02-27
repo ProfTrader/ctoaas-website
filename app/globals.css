@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light theme: warm off-white base, amber accent */
+  --background: #fafaf9;
+  --foreground: #1c1917;
+  --muted: #f5f5f4;
+  --muted-foreground: #57534e;
+  --accent: #b45309;
+  --accent-hover: #d97706;
+  --accent-foreground: #fefce8;
+  --border: #e7e5e4;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --radius: 0.5rem;
+  --ring: #b45309;
+  --section-alt: #f5f5f4;
+  --gradient-start: #fefce8;
+  --gradient-end: #fef9c3;
+}
+
+/* Readability: larger base font at 100% zoom so text is comfortable without zooming in */
+html {
+  font-size: 18px;
+}
+
+@media (min-width: 1280px) {
+  html {
+    font-size: 19px;
+  }
+}
+
+/* Light theme only for marketing; dashboard can use class-based dark later */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  line-height: 1.6;
+}
+
+/* Subtle grain overlay for depth (optional use) */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Staggered reveal animation */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-fade-in-up-delay-1 { animation-delay: 0.1s; }
+.animate-fade-in-up-delay-2 { animation-delay: 0.2s; }
+.animate-fade-in-up-delay-3 { animation-delay: 0.3s; }
+.animate-fade-in-up-delay-4 { animation-delay: 0.4s; }
+.animate-fade-in-up-delay-5 { animation-delay: 0.5s; }
+
+/* Social proof: fade + scale for logo pills */
+@keyframes social-proof-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-social-proof-in {
+  animation: social-proof-in 0.5s ease-out forwards;
+}
+.animate-social-proof-in-delay-0 { animation-delay: 0.05s; }
+.animate-social-proof-in-delay-1 { animation-delay: 0.15s; }
+.animate-social-proof-in-delay-2 { animation-delay: 0.25s; }
+.animate-social-proof-in-delay-3 { animation-delay: 0.35s; }
+.animate-social-proof-in-delay-4 { animation-delay: 0.45s; }
+
+/* Hero gradient mesh background */
+.hero-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, var(--gradient-start), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 50%, var(--gradient-end), transparent 45%),
+    var(--background);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
